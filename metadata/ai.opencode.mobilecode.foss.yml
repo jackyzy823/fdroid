@@ -1,0 +1,32 @@
+Categories:
+  - AI Chat
+License: MIT
+SourceCode: https://github.com/jackyzy823/opencode-mobile
+IssueTracker: https://github.com/jackyzy823/opencode-mobile/issues
+
+MaintainerNotes: |-
+  versionCode mimics github released apk one. also see repo .github/release/android/plan.sh
+  "export OC_VERSION_CODE=$$VERCODE$$" and "export OC_VERSION_NAME=$$VERSION$$" in "build:" do nothing to "gradle:"
+  or maybe we could do something like manual "gradle assembleFdroidRelease" in "build:"
+
+RepoType: git
+Repo: https://github.com/jackyzy823/opencode-mobile
+
+Builds:
+  - versionCode: 2076
+    versionName: "0.9.15"
+    commit: c602deb076c7bd2bbaedb430830b60d2d0ad81b3
+    subdir: android/app
+    prebuild:
+      -  sed -i -e '/JvmTarget/s/JVM_17/JVM_21/' ../build-logic/src/main/kotlin/OpenCodePlugins.kt
+      -  sed -i -e '/jvmToolchain/s/17/21/' ../build-logic/src/main/kotlin/OpenCodePlugins.kt
+      -  sed -i -e '/JavaVersion/s/17/21/' ../build-logic/src/main/kotlin/OpenCodePlugins.kt
+      -  sed -i -e 's/versionCode = .*/versionCode = $$VERCODE$$/' build.gradle.kts
+      -  sed -i -e '/versionName/{ s/versionName = .*/versionName = "$$VERSION$$"/; n; /OC_VERSION_SUFFIX/d}' build.gradle.kts
+    gradle:
+      - fdroid
+    scandelete:
+      - ios
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
